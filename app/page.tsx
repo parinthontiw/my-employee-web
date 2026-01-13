@@ -1,10 +1,8 @@
 import { MongoClient } from 'mongodb';
 
 export default function Home() {
-  // ฟังก์ชันสำหรับบันทึกข้อมูลเข้า MongoDB
   async function addEmployee(formData: FormData) {
     'use server';
-    // ใช้ Connection String ของคุณ
     const uri = "mongodb+srv://parinthonth_db_user:KzyqM6Od7QL2ABie@test1.xdz6wsl.mongodb.net/";
     const client = new MongoClient(uri);
 
@@ -21,31 +19,71 @@ export default function Home() {
         salary: Number(formData.get('sal')),
         date: new Date()
       });
-      console.log("บันทึกสำเร็จ!");
+      console.log("บันทึกสำเร็จ! ✨");
     } finally {
       await client.close();
     }
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-4 bg-slate-100">
-      <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-slate-200">
-        <h1 className="text-3xl font-extrabold text-center mb-2 text-indigo-600">Mini Project</h1>
-        <p className="text-center text-slate-500 mb-8 font-medium">ระบบลงทะเบียนพนักงานใหม่</p>
+    // ปรับพื้นหลังเป็นไล่สีพาสเทลชมพู-ม่วงอ่อน
+    <main className="flex min-h-screen flex-col items-center justify-center p-4 bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100">
 
-        <form action={addEmployee} className="flex flex-col gap-4">
+      {/* เพิ่มความโค้งมนของขอบ (rounded-3xl) และเงาที่ฟุ้งกระจาย */}
+      <div className="bg-white/80 backdrop-blur-sm p-8 rounded-[2.5rem] shadow-[0_20px_50px_rgba(255,182,193,0.3)] w-full max-w-md border-4 border-white">
+
+        {/* หัวข้อใส่ Emoji และเปลี่ยนสีเป็นชมพูโรสโกลด์ */}
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-black text-rose-400 mb-2 tracking-tight">
+            ✨ Mini Project ✨
+          </h1>
+          <p className="text-purple-400 font-medium bg-purple-50 py-1 px-4 rounded-full inline-block">
+            🎀 ระบบลงทะเบียนพนักงานใหม่ 🎀
+          </p>
+        </div>
+
+        <form action={addEmployee} className="flex flex-col gap-5">
           <div className="grid grid-cols-2 gap-4">
-            <input name="fname" placeholder="ชื่อ" required className="p-3 border rounded-xl bg-slate-50 text-black focus:ring-2 focus:ring-indigo-500 outline-none" />
-            <input name="lname" placeholder="นามสกุล" required className="p-3 border rounded-xl bg-slate-50 text-black focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <div className="flex flex-col gap-1">
+              <span className="ml-2 text-xs font-bold text-rose-300">ชื่อ</span>
+              <input name="fname" placeholder="น้องทิว" required
+                className="p-4 border-2 border-pink-50 rounded-2xl bg-white/50 text-gray-600 focus:border-rose-300 focus:ring-4 focus:ring-rose-100 outline-none transition-all placeholder:text-gray-300" />
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="ml-2 text-xs font-bold text-rose-300">นามสกุล</span>
+              <input name="lname" placeholder="หำใหญ่" required
+                className="p-4 border-2 border-pink-50 rounded-2xl bg-white/50 text-gray-600 focus:border-rose-300 focus:ring-4 focus:ring-rose-100 outline-none transition-all placeholder:text-gray-300" />
+            </div>
           </div>
-          <input name="age" type="number" placeholder="อายุ" required className="p-3 border rounded-xl bg-slate-50 text-black focus:ring-2 focus:ring-indigo-500 outline-none" />
-          <input name="pos" placeholder="ตำแหน่งงาน" required className="p-3 border rounded-xl bg-slate-50 text-black focus:ring-2 focus:ring-indigo-500 outline-none" />
-          <input name="sal" type="number" placeholder="เงินเดือน" required className="p-3 border rounded-xl bg-slate-50 text-black focus:ring-2 focus:ring-indigo-500 outline-none" />
 
-          <button type="submit" className="mt-4 bg-indigo-600 text-white p-4 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-lg active:scale-95">
-            บันทึกข้อมูลพนักงาน
+          <div className="flex flex-col gap-1">
+            <span className="ml-2 text-xs font-bold text-rose-300">อายุ</span>
+            <input name="age" type="number" placeholder="20" required
+              className="p-4 border-2 border-pink-50 rounded-2xl bg-white/50 text-gray-600 focus:border-rose-300 focus:ring-4 focus:ring-rose-100 outline-none transition-all" />
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <span className="ml-2 text-xs font-bold text-rose-300">ตำแหน่ง</span>
+            <input name="pos" placeholder="คนมาดประจำบ้านโพธิ์" required
+              className="p-4 border-2 border-pink-50 rounded-2xl bg-white/50 text-gray-600 focus:border-rose-300 focus:ring-4 focus:ring-rose-100 outline-none transition-all" />
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <span className="ml-2 text-xs font-bold text-rose-300">เงินเดือน</span>
+            <input name="sal" type="number" placeholder="999" required
+              className="p-4 border-2 border-pink-50 rounded-2xl bg-white/50 text-gray-600 focus:border-rose-300 focus:ring-4 focus:ring-rose-100 outline-none transition-all" />
+          </div>
+
+          {/* ปุ่มบันทึกเปลี่ยนเป็นสีชมพูไล่เฉด และมี Effect ลอยตัวเมื่อเอาเมาส์ไปวาง */}
+          <button type="submit"
+            className="mt-4 bg-gradient-to-r from-rose-400 to-pink-400 text-white p-5 rounded-2xl font-black text-lg shadow-[0_10px_20px_rgba(251,113,133,0.4)] hover:shadow-[0_15px_30px_rgba(251,113,133,0.6)] hover:-translate-y-1 active:scale-95 transition-all">
+            บันทึกข้อมูล ✨
           </button>
         </form>
+
+        <p className="text-center text-[10px] text-rose-200 mt-6 tracking-widest uppercase font-bold">
+          อ้ายทิวคนหล่อ
+        </p>
       </div>
     </main>
   );
